@@ -125,7 +125,7 @@ jobs:
           export PKG_CONFIG_PATH="/ucrt64/lib/pkgconfig:$PKG_CONFIG_PATH"
 
           # 1. nv-codec-headers
-          git clone --depth 1 https://github.com/FFmpeg/nv-codec-headers.git
+          git clone --depth 1 --branch n13.0.19.1 https://github.com/FFmpeg/nv-codec-headers.git
           cd nv-codec-headers
           make install PREFIX=/ucrt64
           cd ..
@@ -267,9 +267,7 @@ jobs:
           body: |
             Automated minimal static build of FFmpeg `${{ needs.check-version.outputs.ffmpeg_tag }}`.
             
-            - **Linux x86_64**: VA-API + `scale_vaapi` + `tonemap_vaapi`, NVENC + `scale_cuda`, x264, x265, HDR to SDR tone mapping (`zscale` + `tonemap`), AV1 decoding (`libdav1d`, GPU AV1 decode)
-            - **Windows x86_64**: NVENC + `scale_cuda`, AMF + `vpp_amf`, QSV (oneVPL) + `vpp_qsv`, x264, x265, HDR to SDR tone mapping (`zscale` + `tonemap`), AV1 decoding (`libdav1d`, GPU AV1 decode)
-            - **macOS (arm64 & x86_64)**: VideoToolbox + `scale_vt`, AudioToolbox, x264, x265, HDR to SDR tone mapping (`zscale` + `tonemap`), AV1 decoding (`libdav1d`, GPU AV1 decode)
+            - **Windows x86_64**: NVENC + `scale_cuda`, x264, x265, hls, pad
           files: release-assets/*
           draft: false
           prerelease: false
