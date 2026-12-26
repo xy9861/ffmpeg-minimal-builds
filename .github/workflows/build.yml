@@ -239,7 +239,6 @@ jobs:
             echo "| File | Bytes |"
             echo "|:---|---:|"
             echo "| ffmpeg.exe | $(stat -c%s ffmpeg.exe) |"
-            echo "| ffprobe.exe | $(stat -c%s ffprobe.exe) |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Artifact
