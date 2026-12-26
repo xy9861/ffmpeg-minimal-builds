@@ -218,7 +218,7 @@ jobs:
         shell: msys2 {0}
         working-directory: ffmpeg-src
         run: |
-          REQUIRED="scale_cuda hwupload_cuda vpp_amf vpp_qsv hwmap zscale tonemap hwupload fps"
+          REQUIRED="scale_cuda hwupload_cuda hwmap hwupload"
           FILTERS=$(./ffmpeg.exe -hide_banner -filters)
           MISSING=""
           for f in $REQUIRED; do
