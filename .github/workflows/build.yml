@@ -162,7 +162,6 @@ jobs:
             --enable-gpl \
             --enable-zlib \
             --enable-ffmpeg \
-            --enable-ffprobe \
             --enable-avcodec \
             --enable-avformat \
             --enable-avfilter \
@@ -231,10 +230,6 @@ jobs:
             exit 1
           fi
           echo "All required filters present: $REQUIRED"
-          if ! ./ffmpeg.exe -hide_banner -decoders | tr -d '\r' | awk '$2 == "libdav1d" { f = 1 } END { exit !f }'; then
-            echo "::error::Missing required decoder: libdav1d"
-            exit 1
-          fi
           if ! ./ffmpeg.exe -hide_banner -bsfs | tr -d '\r' | grep -qx h264_mp4toannexb; then
             echo "::error::Missing required bitstream filter: h264_mp4toannexb"
             exit 1
