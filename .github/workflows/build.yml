@@ -173,7 +173,7 @@ jobs:
             --enable-ffnvcodec \
             --enable-cuda-llvm \
             --enable-hwaccel=h264_nvdec,hevc_nvdec \
-            --enable-filter=format,hwupload,hwupload_cuda,hwdownload,hwmap,scale_cuda,aresample,aformat,anull \
+            --enable-filter=format,hwupload,hwupload_cuda,hwdownload,hwmap,scale_cuda,aresample,aformat,anull,pad \
             --enable-demuxer=mov,avi,flv,mpegts,concat \
             --enable-muxer=mp4,hls,mov \
             --enable-parser=h264,hevc,av1,aac,opus,ac3 \
