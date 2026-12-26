@@ -125,7 +125,7 @@ jobs:
           export PKG_CONFIG_PATH="/ucrt64/lib/pkgconfig:$PKG_CONFIG_PATH"
 
           # 1. nv-codec-headers
-          git clone --depth 1 --branch n13.0.19.1 https://github.com/FFmpeg/nv-codec-headers.git
+          git clone --depth 1 --branch sdk/13.0 https://github.com/FFmpeg/nv-codec-headers.git
           cd nv-codec-headers
           make install PREFIX=/ucrt64
           cd ..
